@@ -10,7 +10,7 @@ I work with logistics budgeting, and this is a public version of a dashboard I b
 
 It is used by everyone from directors to site supervisors. Each of them needs to see how their spending is going, where they are over budget, and where there is room to make trade-offs.
 
-The part I enjoyed most was making the diagnosis easier for managers. The dashboard already tells them if an overspend is chronic, recurring or a one-off, so they know where to act when improving a process. It also gives an estimate of how the year will close.
+The part I enjoyed most was making the diagnosis easier for managers. The dashboard already tells them if an overspend is chronic, recurring or a one-off, which points to where new process improvement projects should focus. It also gives an estimate of how the year will close.
 
 ![Diagnostics](docs/diagnostics.png)
 
