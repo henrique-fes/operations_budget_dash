@@ -8,9 +8,11 @@ Budget vs. actual dashboard for logistics expenses, built as a custom React page
 
 I work with logistics budgeting, and this is a public version of a dashboard I built to replace one we had in Tableau. All names and numbers here are made up.
 
-[1 or 2 sentences: what bothered you in the old one, or what people kept asking you for]
+It is used by everyone from directors to site supervisors. Each of them needs to see how their spending is going, where they are over budget, and where there is room to make trade-offs.
 
-The Summary tab shows where we are against budget. The Diagnostics tab shows which packages, sites and accounts are causing the difference, and whether it keeps happening or was a one-time thing.
+The part I enjoyed most was making the diagnosis easier for managers. The dashboard already tells them if an overspend is chronic, recurring or a one-off, so they know where to act when improving a process. It also gives an estimate of how the year will close.
+
+![Diagnostics](docs/diagnostics.png)
 
 One thing I had to deal with: Databricks can cut large results without warning, so the page checks the row count before showing any number.
 
@@ -19,10 +21,3 @@ One thing I had to deal with: Databricks can cut large results without warning, 
 Load `data/expense_matrix.csv` using `sql/00_create_table.sql`, then import the file in `dashboard/` into Databricks.
 
 Built with SQL, React and Python, with help from AI on the code.
-
-Python 3.9+ is enough to rebuild; there are no packages to install:
-
-```bash
-python scripts/generate_data.py
-python scripts/build.py
-```
