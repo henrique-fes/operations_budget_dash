@@ -1,60 +1,24 @@
 # Logistics Expense Budget Dashboard
 
-Budget vs. actual dashboard for logistics expenses, built as a **custom React page inside a Databricks AI/BI dashboard**. It answers two questions: *are we within budget?* and *what is driving the variance?*
+Budget vs. actual dashboard for logistics expenses, built as a custom React page inside Databricks AI/BI.
 
-> **All data in this repository is synthetic.** Company structure, sites, codes, accounts and amounts were invented for demonstration.
+**[Live demo](https://henrique-fes.github.io/operations_budget_dash/)**
 
-![Summary view](docs/summary.png)
+![Summary](docs/summary.png)
 
-## What it does
+I work with logistics budgeting, and this is a public version of a dashboard I built to replace one we had in Tableau. All names and numbers here are made up.
 
-**Summary**
-- Month, year-to-date and prior-year KPIs
-- Actual vs. budget by month and accumulated
-- Tables by division, package (expandable to accounts) and department (expandable to sites)
-- Largest overspends of the month
+[1 or 2 sentences: what bothered you in the old one, or what people kept asking you for]
 
-**Diagnostics**
-- Headline written from the data, with a full-year projection based on the last three closed months
-- Heatmap that labels each package as chronic, recurring, one-off or on track
-- Site and account rankings, plus a monthly view that explains what changed vs. the prior month
+The Summary tab shows where we are against budget. The Diagnostics tab shows which packages, sites and accounts are causing the difference, and whether it keeps happening or was a one-time thing.
 
-![Diagnostics view](docs/diagnostics.png)
+One thing I had to deal with: Databricks can cut large results without warning, so the page checks the row count before showing any number.
 
-Seven filters work across the page, and light and dark themes follow the system setting.
+## Running it
 
-## Try it
+Load `data/expense_matrix.csv` using `sql/00_create_table.sql`, then import the file in `dashboard/` into Databricks.
 
-Open `docs/index.html` in a browser. It needs no server or install. To host it, enable GitHub Pages with the `/docs` folder as the source.
-
-## Run it on Databricks
-
-1. Run the first two statements of `sql/00_create_table.sql` to create the schema and volume.
-2. Upload `data/expense_matrix.csv` to `/Volumes/main/logistics_demo/files/`.
-3. Run the last statement to create the table.
-4. Import `dashboard/logistics_expense_budget.lvdash.json` under **Dashboards**.
-
-If you use another catalog or schema, change it in `sql/` and run `python scripts/build.py` again.
-
-## Design notes
-
-- **Three small datasets, aggregated in SQL.** Site and account are kept in separate datasets, because crossing both would multiply the row count.
-- **Truncation check.** Each query returns its own row count. If the page receives fewer rows, it blocks the metrics instead of showing wrong totals.
-- **No external libraries in the page.** Charts are hand-written SVG and styles are scoped to the page.
-- **Ratios are sum ÷ sum**, never an average of percentages.
-- **Months in progress are flagged** using the as-of date in the data, and are left out of trends and projections.
-
-## Repository layout
-
-| Path | Content |
-|---|---|
-| `src/page.js` | Dashboard page (React, no JSX) |
-| `sql/` | Dataset queries and table setup |
-| `data/expense_matrix.csv` | Synthetic data, 2025 and 2026 |
-| `scripts/generate_data.py` | Generates the CSV with a fixed seed |
-| `scripts/build.py` | Builds the `.lvdash.json` and the static demo |
-| `dashboard/` | File to import into Databricks |
-| `docs/` | Static demo, screenshots and vendored React 18 (MIT) |
+Built with SQL, React and Python, with help from AI on the code.
 
 Python 3.9+ is enough to rebuild; there are no packages to install:
 
